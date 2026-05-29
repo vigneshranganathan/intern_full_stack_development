@@ -33,7 +33,7 @@ def get_answer_from_chatgpt(question):
     }
 
     data = {
-        "model": "llama3-8b-8192",  # Groq's LLaMA 3 model
+        "model": "llama-3.1-8b-instant",  # Groq's LLaMA 3 model
         "messages": [
             {"role": "system", "content": "You are an assistant that answers questions about electrical machines."},
             {"role": "user", "content": question}
