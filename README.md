@@ -1,65 +1,201 @@
-# voltieai-chatbot
-A Django-based interactive Q&amp;A chatbot platform for Electrical Machines using MySQL and a ChatGPT-compatible API (like Groq).
-=======
-Intern Full Stack Development Test: Electrical Machines Q&A Platform
+# VoltieAI Chatbot
 
-Project Overview:
+A Django-based Electrical Machines Q&A platform that allows authenticated users to ask questions related to electrical machines and receive AI-generated answers using Groq (ChatGPT-compatible API).
 
-You are tasked with building a web application using Django and MySQL to create a platform for users to ask questions related to electrical machines.
-The application should pull relevant data from a ChatGPT plugin to provide accurate answers to user queries.
+## Features
 
-Requirements:
+* User Registration and Authentication
+* Electrical Machines Question & Answer System
+* Groq AI Integration
+* MySQL Database Storage
+* Question History Tracking
+* Responsive User Interface
+* Ubuntu Server Deployment
 
-1. Backend Development:
-   * Implement a Django web application with the following features:
-    * User registration and authentication system.
-     * Ability for authenticated users to ask questions related to electrical machines.
-     * Store questions and answers in a MySQL database.
-     * Integration with a ChatGPT plugin to pull relevant data for answering questions on electrical machines.
+## Technology Stack
 
-2. Frontend Development:
-   * Create a user-friendly interface for asking questions and displaying answers.
-   * Ensure responsiveness and usability across different devices.
+### Backend
 
-3. ChatGPT Integration:
-   * Utilize the ChatGPT plugin to query for relevant answers based on user questions related to electrical machines.
-   * Display the retrieved answers along with the questions in the user interface.
+* Django 5
+* Python 3
 
-4. Database Design:
-   * Design a MySQL database schema to store user information, questions, and answers related to electrical machines.
+### Database
 
-5. Ubuntu OS Deployment:
-   * Deploy the application on an Ubuntu server.
-   * Ensure proper setup and configuration for smooth functioning of the application.
+* MySQL
 
-Instructions:
+### AI Integration
 
-* Number of users : 10, Number of fields/columns for database: 5, Number of data/rows: 10
-* Fork this GitHub repository: [Intern Full Stack Development Test](https://github.com/vigneshranganathan/intern_full_stack_development/)
-* Complete the tasks described above within 3 days.
-* Ensure your code is well*documented and follows PEP 8 standards.
-* Use Django for backend development and MySQL as the database backend.
-* Integrate the ChatGPT plugin to pull relevant data for answering questions on electrical machines.
-* Deploy the application on an Ubuntu server (you can use any cloud provider or local setup).
-* Once completed, submit your solution by sending a pull request to the main repository.
+* Groq API
+* Llama 3.1 8B Instant
 
-Evaluation Criteria:
+### Frontend
 
-Your solution will be evaluated based on the following criteria:
+* HTML
+* CSS
+* JavaScript
+* AJAX
 
-1. Functionality: Does the web application meet the specified requirements? Are users able to register, ask questions related to electrical machines, and view relevant answers?
+### Deployment
 
-2. Code Quality: Is the code well*structured, readable, and maintainable? Are best practices followed?
+* Ubuntu Server (Azure VM)
 
-3. Integration with ChatGPT Plugin: Is the ChatGPT plugin integrated effectively to provide relevant answers? Are queries sent to the plugin appropriately and responses handled correctly?
+---
 
-4. Database Design: Is the database schema well*designed and appropriate for the task? Are relationships between entities defined correctly?
+## Database Schema
 
-5. Frontend Design: Is the user interface intuitive and user*friendly? Does it provide a smooth experience for asking questions and viewing answers?
+### QAEntry
 
-6. Ubuntu OS Deployment: Is the application successfully deployed on an Ubuntu server? Is it accessible and functional?
+| Field         | Type             |
+| ------------- | ---------------- |
+| user          | ForeignKey(User) |
+| question_text | TextField        |
+| answer_text   | TextField        |
+| plugin_source | CharField        |
+| created_at    | DateTimeField    |
 
-7. Documentation: Is the code adequately documented? Are setup instructions provided for deployment on an Ubuntu server?
+---
 
-Note: If you encounter any issues or have questions during the test, feel free to reach out for clarification or assistance.
+## Installation
+
+### Clone Repository
+
+```bash
+git clone <repository-url>
+cd intern_full_stack_development
+```
+
+### Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Activate Environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Linux/Ubuntu:
+
+```bash
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Environment Variables
+
+Create a `.env` file:
+
+```env
+SECRET_KEY=your_secret_key
+
+DB_NAME=electrical_qna_db
+DB_USER=root
+DB_PASSWORD=your_password
+DB_HOST=localhost
+DB_PORT=3306
+
+GROQ_API_KEY=your_groq_api_key
+```
+
+---
+
+## Database Setup
+
+```bash
+python manage.py migrate
+```
+
+Create admin user:
+
+```bash
+python manage.py createsuperuser
+```
+
+---
+
+## Run Application
+
+```bash
+python manage.py runserver
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## Ubuntu Deployment (Azure VM)
+
+Application deployed on Ubuntu Server hosted on Microsoft Azure.
+
+Public URL:
+
+```text
+http://172.201.217.101:8000
+```
+
+### Deployment Steps
+
+```bash
+sudo apt update
+
+sudo apt install python3 python3-pip python3-venv mysql-server git -y
+
+git clone <repository-url>
+
+cd intern_full_stack_development
+
+python3 -m venv venv
+
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py runserver 0.0.0.0:8000
+```
+
+---
+
+## Testing
+
+Verified:
+
+* User Registration
+* User Login
+* Question Submission
+* AI Answer Generation
+* MySQL Persistence
+* Responsive UI
+* Ubuntu Deployment
+
+---
+
+## Sample Question
+
+Question:
+
+```text
+What is a transformer?
+```
+
+The system generates an AI-powered answer and stores both the question and answer in MySQL.
+
+---
+
 
