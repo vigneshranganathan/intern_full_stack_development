@@ -1,11 +1,8 @@
-*.pyc
-__pycache__/
+.env
 db.sqlite3
-/staticfiles/
-/media/
-/.env
-.env.*
-*.log
-node_modules/
+__pycache__/
+*.pyc
+*.pyo
 venv/
-*.sqlite3
+staticfiles/
+*.egg-info/
