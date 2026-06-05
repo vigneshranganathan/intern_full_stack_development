@@ -1,54 +1,28 @@
-# import os
-# from openai import OpenAI
-
-# def get_answer_from_chatgpt(question):
-#     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
-#     try:
-#         response = client.chat.completions.create(
-#             model="gpt-3.5-turbo",
-#             messages=[
-#                 {"role": "system", "content": "You are an assistant that answers questions about electrical machines."},
-#                 {"role": "user", "content": question}
-#             ]
-#         )
-#         answer = response.choices[0].message.content
-#         return answer.strip()
-#     except Exception as e:
-#         return f"Error: {str(e)}"
-
-
 import os
-import requests
+import google.generativeai as genai
 from dotenv import load_dotenv
 
-load_dotenv()  # Make sure environment variables are loaded
+load_dotenv()
 
-def get_answer_from_chatgpt(question):
-    api_key = os.getenv("GROQ_API_KEY")
+gemini_api_key = os.getenv("GEMINI_API_KEY")
+if gemini_api_key:
+    genai.configure(api_key=gemini_api_key)
 
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
+model_name = os.getenv("GEMINI_MODEL", "models/gemini-3.5-flash")
+model = genai.GenerativeModel(model_name)
 
-    data = {
-        "model": "llama3-8b-8192",  # Groq's LLaMA 3 model
-        "messages": [
-            {"role": "system", "content": "You are an assistant that answers questions about electrical machines."},
-            {"role": "user", "content": question}
-        ]
-    }
+
+def get_answer_from_chatgpt(question: str) -> str:
+    prompt = (
+        "You are a helpful assistant that answers questions about electrical machines. "
+        "Provide clear, concise explanations and mention relevant concepts like motors, "
+        "generators, rotors, stators, torque, and efficiency when relevant."
+    )
 
     try:
-        response = requests.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers=headers,
-            json=data
-        )
-        if response.status_code == 200:
-            return response.json()["choices"][0]["message"]["content"].strip()
-        else:
-            return f"Error: {response.status_code} - {response.text}"
+        response = model.generate_content(f"{prompt}\n\nQuestion: {question}")
+
+        return response.text
+
     except Exception as e:
         return f"Error: {str(e)}"
