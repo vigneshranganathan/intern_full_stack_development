@@ -1,11 +1,28 @@
-*.pyc
+# Python
 __pycache__/
-db.sqlite3
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Django
+*.sqlite3
 /staticfiles/
 /media/
-/.env
-.env.*
+
+# Environment variables
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
 *.log
-node_modules/
-venv/
-*.sqlite3
+

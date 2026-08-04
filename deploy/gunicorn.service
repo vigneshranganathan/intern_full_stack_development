@@ -1,0 +1,26 @@
+# systemd service unit for Gunicorn
+# Install: sudo cp deploy/gunicorn.service /etc/systemd/system/electrical_qa.service
+# Then:    sudo systemctl daemon-reload && sudo systemctl enable --now electrical_qa
+
+[Unit]
+Description=Gunicorn daemon for Electrical Machines Q&A Platform
+After=network.target mysql.service
+
+[Service]
+Type=notify
+# Change these two paths/user to match your Ubuntu deployment
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/electrical_qa_platform
+EnvironmentFile=/opt/electrical_qa_platform/.env
+ExecStart=/opt/electrical_qa_platform/venv/bin/gunicorn \
+          --workers 3 \
+          --bind unix:/opt/electrical_qa_platform/electrical_qa.sock \
+          --access-logfile /opt/electrical_qa_platform/logs/gunicorn-access.log \
+          --error-logfile /opt/electrical_qa_platform/logs/gunicorn-error.log \
+          config.wsgi:application
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

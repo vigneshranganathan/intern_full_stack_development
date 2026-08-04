@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Question History — Electrical Machines Q&A{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h2 class="mb-1"><i class="bi bi-clock-history text-accent"></i> Question History</h2>
+    <p class="text-muted mb-4">All the questions you've asked, most recent first.</p>
+
+    {% if page_obj.object_list %}
+        <div class="d-flex flex-column gap-3">
+            {% for question in page_obj %}
+                <div class="history-item p-3 p-md-4">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                        <h6 class="mb-1">{{ question.text }}</h6>
+                        <span class="text-muted small text-nowrap">{{ question.created_at|date:"d M Y, H:i" }}</span>
+                    </div>
+                    {% if question.answer %}
+                        <div class="d-flex align-items-center gap-2 mt-2 mb-1">
+                            {% if question.answer.source == "cache" %}
+                                <span class="badge badge-source-cache">Reused</span>
+                            {% else %}
+                                <span class="badge badge-source-gemini">Gemini</span>
+                            {% endif %}
+                        </div>
+                        {% with counter_str=forloop.counter|stringformat:"s" %}
+                        {% with elem_id="answer-data-"|add:counter_str %}
+                        {{ question.answer.text|json_script:elem_id }}
+                        {% endwith %}
+                        {% endwith %}
+                        <div class="ai-answer" id="answerBox-{{ forloop.counter }}"></div>
+                    {% else %}
+                        <p class="text-muted mb-0"><em>No answer recorded for this question.</em></p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <nav class="mt-4" aria-label="Question history pages">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Next</span></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="card p-5 text-center">
+            <i class="bi bi-inbox fs-1 text-muted mb-3"></i>
+            <p class="text-muted mb-3">You haven't asked any questions yet.</p>
+            <a href="{% url 'qa:ask_question' %}" class="btn btn-accent mx-auto" style="max-width:220px;">Ask your first question</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Electrical Machines Q&A Platform — design tokens
+   Palette: deep circuit-navy + copper/amber accent (winding-copper motif)
+   Type: Space Grotesk (display) + Inter (body)
+   ========================================================================== */
+
+:root {
+    --em-navy-900: #0b1d33;
+    --em-navy-800: #10273f;
+    --em-navy-700: #16324f;
+    --em-copper-500: #e0913a;
+    --em-copper-600: #c9752b;
+    --em-teal-400: #3ec6c0;
+    --em-bg: #f4f6f9;
+    --em-surface: #ffffff;
+    --em-text: #16202b;
+    --em-text-muted: #5b6b7c;
+    --em-border: #e1e6ec;
+    --em-radius: 10px;
+    --em-shadow: 0 6px 24px rgba(11, 29, 51, 0.08);
+}
+
+body {
+    background-color: var(--em-bg);
+    color: var(--em-text);
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .display-brand {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.text-accent { color: var(--em-copper-500); }
+
+/* --- Navbar --- */
+.app-navbar {
+    background: linear-gradient(90deg, var(--em-navy-900), var(--em-navy-700));
+    box-shadow: var(--em-shadow);
+}
+.app-navbar .navbar-brand {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+}
+.app-navbar .nav-link {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+}
+.app-navbar .nav-link:hover { color: #fff; }
+
+.btn-accent {
+    background-color: var(--em-copper-500);
+    border-color: var(--em-copper-500);
+    color: #fff;
+    font-weight: 600;
+}
+.btn-accent:hover {
+    background-color: var(--em-copper-600);
+    border-color: var(--em-copper-600);
+    color: #fff;
+}
+
+/* --- Hero (home page) --- */
+.hero {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(62, 198, 192, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(224, 145, 58, 0.20), transparent 45%),
+        linear-gradient(160deg, var(--em-navy-900) 0%, var(--em-navy-800) 55%, var(--em-navy-700) 100%);
+    color: #f4f6f9;
+    border-radius: 0 0 28px 28px;
+    padding: 5rem 0 4.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero .coil-svg { opacity: 0.35; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); }
+.hero .lead { color: rgba(244,246,249,0.82); font-size: 1.15rem; }
+
+.stat-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--em-radius);
+    padding: 0.9rem 1.1rem;
+}
+
+/* --- Cards / surfaces --- */
+.card, .surface {
+    background: var(--em-surface);
+    border: 1px solid var(--em-border);
+    border-radius: var(--em-radius);
+    box-shadow: var(--em-shadow);
+}
+.feature-icon {
+    width: 46px; height: 46px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    background: rgba(224, 145, 58, 0.12);
+    color: var(--em-copper-600);
+    font-size: 1.3rem;
+}
+
+/* --- Forms --- */
+.auth-wrapper {
+    min-height: calc(100vh - 220px);
+    display: flex;
+    align-items: center;
+}
+.form-control:focus {
+    border-color: var(--em-copper-500);
+    box-shadow: 0 0 0 0.2rem rgba(224, 145, 58, 0.18);
+}
+
+/* --- Answer box --- */
+.answer-box {
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    border-left: 4px solid var(--em-teal-400);
+    border-radius: var(--em-radius);
+    padding: 1.25rem 1.5rem;
+    white-space: pre-wrap;
+    line-height: 1.65;
+}
+.badge-source-gemini { background-color: var(--em-teal-400); color: #06282a; }
+.badge-source-cache { background-color: var(--em-copper-500); color: #fff; }
+
+/* --- History list --- */
+.history-item {
+    border: 1px solid var(--em-border);
+    border-radius: var(--em-radius);
+    background: var(--em-surface);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.history-item:hover {
+    box-shadow: var(--em-shadow);
+    transform: translateY(-1px);
+}
+
+/* --- Footer --- */
+.app-footer {
+    background: var(--em-navy-900);
+    color: rgba(244,246,249,0.75);
+    font-size: 0.9rem;
+}
+
+/* --- Loading spinner overlay for Ask Question --- */
+#answerLoading { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .history-item { transition: none; }
+}
