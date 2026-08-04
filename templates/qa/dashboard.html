@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Electrical Machines Q&A{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h2 class="mb-1">Welcome, {{ user.username }} <i class="bi bi-person-badge text-accent"></i></h2>
+            <p class="text-muted mb-0">Here's a quick look at your activity.</p>
+        </div>
+        <a href="{% url 'qa:ask_question' %}" class="btn btn-accent">
+            <i class="bi bi-plus-lg"></i> Ask a New Question
+        </a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <div class="feature-icon mx-auto mb-2"><i class="bi bi-chat-square-text"></i></div>
+                <div class="fs-3 fw-bold">{{ question_count }}</div>
+                <div class="text-muted">Questions Asked</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <div class="feature-icon mx-auto mb-2"><i class="bi bi-lightning"></i></div>
+                <div class="fs-3 fw-bold">Gemini</div>
+                <div class="text-muted">AI Engine</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <div class="feature-icon mx-auto mb-2"><i class="bi bi-clock-history"></i></div>
+                <a href="{% url 'qa:history' %}" class="fs-5 fw-bold text-decoration-none">View Full History</a>
+                <div class="text-muted">All your past questions</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <h5 class="mb-3">Recent Questions</h5>
+        {% if recent_questions %}
+            <ul class="list-group list-group-flush">
+                {% for q in recent_questions %}
+                    <li class="list-group-item px-0">
+                        <div class="d-flex justify-content-between">
+                            <span>{{ q.text|truncatechars:90 }}</span>
+                            <span class="text-muted small">{{ q.created_at|date:"d M Y, H:i" }}</span>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted mb-0">
+                You haven't asked any questions yet.
+                <a href="{% url 'qa:ask_question' %}">Ask your first one &rarr;</a>
+            </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
